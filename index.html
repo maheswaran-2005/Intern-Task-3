@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skycast — Weather Forecast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  
+  <canvas id="skyCanvas"></canvas>
+  <div class="sky-gradient" id="skyGradient"></div>
+
+  <div class="app">
+
+    
+    <nav class="navbar">
+      <div class="brand">
+        <span class="brand-mark">◒</span>
+        <span class="brand-name">Skycast</span>
+      </div>
+      <div class="nav-clock" id="navClock">--:--</div>
+      <button class="key-btn" id="apiKeyBtn" title="Set OpenWeatherMap API key">Key</button>
+    </nav>
+
+    <br>
+    <br>
+
+    
+       <div class="carousel" id="carousel">
+
+    <div class="carousel-track" id="carouselTrack">
+
+        
+        <div class="slide active" data-condition="Sunny">
+            <img src="https://i.pinimg.com/1200x/64/44/08/644408ce6844b874386b0e8fe78c5865.jpg" class="slide-image" alt="Sunny Weather">
+
+            <div class="overlay"></div>
+
+            <div class="scene scene-sunny">
+                <div class="sun"></div>
+            </div>
+
+            <div class="slide-content">
+                <h2>☀ Sunny Day</h2>
+                <p>Bright sunshine with clear blue skies.</p>
+            </div>
+        </div>
+
+        
+        <div class="slide" data-condition="Rainy">
+
+            <img src="https://i.pinimg.com/736x/a0/66/98/a066984158fdd32fc357792cecdc9125.jpg" class="slide-image" alt="Rainy Weather">
+
+            <div class="overlay"></div>
+
+            <div class="scene scene-rainy">
+                <div class="cloud c1"></div>
+                <div class="cloud c2"></div>
+
+                <div class="rain" id="rainDrops"></div>
+            </div>
+
+            <div class="slide-content">
+                <h2>🌧 Rainy Day</h2>
+                <p>Don't forget your umbrella.</p>
+            </div>
+
+        </div>
+
+        
+        <div class="slide" data-condition="Cloudy">
+
+            <img src="https://i.pinimg.com/736x/28/93/a1/2893a1948070ac50b5f95d3cc6fc0a89.jpg" class="slide-image" alt="Cloudy Weather">
+
+            <div class="overlay"></div>
+
+            <div class="scene scene-cloudy">
+                <div class="cloud big"></div>
+                <div class="cloud small"></div>
+            </div>
+
+            <div class="slide-content">
+                <h2>☁ Cloudy</h2>
+                <p>Overcast skies with pleasant weather.</p>
+            </div>
+
+        </div>
+
+        
+        <div class="slide" data-condition="Snow">
+
+            <img src="https://i.pinimg.com/736x/3b/c1/99/3bc1995a56a7933d53eccc3e4f22be59.jpg" class="slide-image" alt="Snow Weather">
+
+            <div class="overlay"></div>
+
+            <div class="scene scene-snow">
+                <div class="snowfall" id="snowFlakes"></div>
+            </div>
+
+            <div class="slide-content">
+                <h2>❄ Snow</h2>
+                <p>Cold weather with snowfall.</p>
+            </div>
+
+        </div>
+
+        
+        <div class="slide" data-condition="Thunderstorm">
+
+            <img src="https://i.pinimg.com/736x/4d/6b/34/4d6b3453cbfe450b73ad9f168fd4da41.jpg" class="slide-image" alt="Thunderstorm">
+
+            <div class="overlay"></div>
+
+            <div class="scene scene-storm">
+                <div class="cloud storm-cloud"></div>
+                <div class="bolt"></div>
+            </div>
+
+            <div class="slide-content">
+                <h2>⛈ Thunderstorm</h2>
+                <p>Heavy rain with lightning.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="carousel-btn prev" id="prevBtn">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <button class="carousel-btn next" id="nextBtn">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <div class="dots" id="dots"></div>
+
+</div>
+
+       <header class="hero">
+      <p class="eyebrow">Live atmospheric readings</p>
+      <h1 class="hero-title">What's the sky doing<br>in <span id="heroCity">your city</span>?</h1>
+
+      <section class="carousel-section">
+        <p class="eyebrow center">Five faces of the sky</p>
+   
+
+      <form class="search-bar" id="searchForm" autocomplete="off">
+        <input type="text" id="cityInput" placeholder="Search a city — e.g. Chennai, Tokyo, Lagos" />
+        <button type="submit" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Search
+        </button>
+        <button type="button" class="btn-ghost" id="geoBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="2"/></svg>
+          Current location
+        </button>
+      </form>
+      <p class="error-msg" id="errorMsg"></p>
+    </header>
+
+   
+    <div class="loader" id="loader">
+      <div class="loader-ring"></div>
+      <p>Reading the sky…</p>
+    </div>
+
+    
+    <main class="weather-card" id="weatherCard">
+      <div class="wc-top">
+        <div class="wc-place">
+          <h2 id="cityName">—</h2>
+          <p id="countryDate">—</p>
+        </div>
+        <div class="wc-icon-wrap">
+          <div class="wc-icon" id="weatherIcon" aria-hidden="true"></div>
+          <p class="wc-condition" id="weatherCondition">—</p>
+        </div>
+      </div>
+
+      <div class="wc-temp-row">
+        <span class="wc-temp" id="temp">--°</span>
+        <div class="wc-temp-meta">
+          <span id="feelsLike">Feels like --°</span>
+          <span id="minMax">H -- / L --</span>
+        </div>
+      </div>
+
+      <div class="wc-grid">
+        <div class="wc-stat">
+          <span class="wc-stat-label">Humidity</span>
+          <span class="wc-stat-value" id="humidity">--%</span>
+        </div>
+        <div class="wc-stat">
+          <span class="wc-stat-label">Wind</span>
+          <span class="wc-stat-value" id="wind">-- km/h</span>
+        </div>
+        <div class="wc-stat">
+          <span class="wc-stat-label">Pressure</span>
+          <span class="wc-stat-value" id="pressure">-- hPa</span>
+        </div>
+        <div class="wc-stat">
+          <span class="wc-stat-label">Visibility</span>
+          <span class="wc-stat-value" id="visibility">-- km</span>
+        </div>
+        <div class="wc-stat">
+          <span class="wc-stat-label">Sunrise</span>
+          <span class="wc-stat-value" id="sunrise">--:--</span>
+        </div>
+        <div class="wc-stat">
+          <span class="wc-stat-label">Sunset</span>
+          <span class="wc-stat-value" id="sunset">--:--</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Build with Skycast</p>
+    </footer>
+  </div>
+
+  
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h3>OpenWeatherMap API key</h3>
+      <p>Skycast needs a free API key to fetch live weather. Paste yours below — it's stored only in this browser.</p>
+      <input type="text" id="apiKeyInput" placeholder="e.g. 8f3a2c1b9d..." />
+      <div class="modal-actions">
+        <a href="https://openweathermap.org/api" target="_blank" rel="noopener">Get a free key ↗</a>
+        <button id="saveKeyBtn" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
